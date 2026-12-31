@@ -7,7 +7,6 @@ import { motion } from "motion/react";
 function TestimonialSection() {
   return (
     <div
-      id="testimonial"
       className="relative flex flex-col overflow-hidden bg-page"
     >
       <ScrollAnimation>

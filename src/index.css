@@ -75,8 +75,18 @@
 }
 
 @layer base {
+  /* Safari colours its top and bottom bars from these */
+  html {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  html,
   body {
-    background: var(--c-page);
+    background-color: var(--c-page);
   }
 }
 

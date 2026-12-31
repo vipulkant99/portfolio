@@ -55,7 +55,6 @@ function ProjectSection({ currentProject, setCurrentProject }) {
         )}
       </AnimatePresence>
       <div
-        id="projects"
         className="relative flex flex-col overflow-hidden bg-page"
       >
         <ScrollAnimation>

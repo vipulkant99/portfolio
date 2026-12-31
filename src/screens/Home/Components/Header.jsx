@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { HiMenu, HiOutlineMoon, HiOutlineSun, HiX } from "react-icons/hi";
@@ -8,6 +8,28 @@ export default function Header({ activeSection, className }) {
   const [scrolled, setScrolled] = useState(false);
   const navigate = useNavigate();
   const { isDark, toggleDarkMode } = useDarkMode();
+  const headerRef = useRef(null);
+  const shownTheme = useRef(isDark);
+
+  // iPhone Safari colours its top bar once from a blurred header and keeps it.
+  // Hiding the header for two frames on theme change makes it pick again.
+  useEffect(() => {
+    if (shownTheme.current === isDark) return;
+    shownTheme.current = isDark;
+    if (!window.matchMedia("(hover: none)").matches) return;
+
+    const header = headerRef.current;
+    header.style.display = "none";
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => {
+        header.style.display = "";
+      });
+    });
+    return () => {
+      cancelAnimationFrame(frame);
+      header.style.display = "";
+    };
+  }, [isDark]);
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -34,6 +56,7 @@ export default function Header({ activeSection, className }) {
 
   return (
     <header
+      ref={headerRef}
       className={`fixed top-0 right-0 left-0 z-50 px-4 transition-all duration-300 ${className} ${
         scrolled
           ? "mx-2 my-1 rounded-4xl bg-surface/80 shadow backdrop-blur-md sm:mx-12 sm:my-4"
