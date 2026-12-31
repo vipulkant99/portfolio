@@ -1,8 +1,8 @@
-import { IoRocketOutline } from "react-icons/io5";
 import { useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "motion/react";
 
 import HeroButton from "../Components/HeroButton";
+import { SectionHeading } from "../Components/SectionHeading";
 import { ScrollAnimation } from "../../ScrollAnimation";
 import { projectDetails } from "../../../util/constants";
 import SingleProject from "../Components/SingleProject";
@@ -56,16 +56,13 @@ function ProjectSection({ currentProject, setCurrentProject }) {
       </AnimatePresence>
       <div
         id="projects"
-        className="relative flex flex-col overflow-hidden bg-white dark:bg-black"
+        className="relative flex flex-col overflow-hidden bg-page"
       >
         <ScrollAnimation>
           <div className="mt-28 flex flex-wrap items-center justify-center gap-2 px-4 text-center sm:px-8 lg:px-16">
-            <IoRocketOutline className="h-16 w-16 text-indigo-600 sm:h-20 sm:w-20 dark:text-indigo-400" />
-            <h1 className="font-space-grotesk text-center text-3xl tracking-normal text-slate-800 sm:text-4xl sm:tracking-wide md:text-5xl lg:text-6xl dark:text-slate-100">
-              Projects
-            </h1>
+            <SectionHeading title="Projects" />
           </div>
-          <div className="mt-20 grid grid-cols-1 gap-6 px-4 sm:grid-cols-2 sm:px-8 lg:grid-cols-3">
+          <div className="mx-auto mt-16 mb-12 grid max-w-7xl grid-cols-1 gap-6 px-4 pt-3 sm:grid-cols-2 sm:px-8 lg:grid-cols-3">
             {projectDetails.map((project, index) => {
               return (
                 <motion.div
@@ -74,25 +71,23 @@ function ProjectSection({ currentProject, setCurrentProject }) {
                     y: -10,
                   }}
                   onClick={() => setCurrentProject(project)}
-                  className="group mx-auto mb-12 flex w-full max-w-[400px] cursor-pointer flex-col items-start justify-start hover:rounded-xl hover:shadow-md hover:shadow-neutral-800/50 dark:hover:shadow-neutral-400/50"
+                  className="card group mx-auto flex h-full w-full max-w-[400px] cursor-pointer flex-col overflow-hidden"
                 >
                   <img
                     src={project.image}
                     alt={project.title}
-                    className="h-48 w-dvh rounded-xl object-fill transition duration-300 transform-3d group-hover:scale-102 group-hover:scale-3d"
+                    className="h-48 w-full border-b border-line object-fill"
                   />
-                  <div className="flex flex-grow flex-col pt-4">
-                    <h3 className="font-space-grotesk ml-4 px-4 py-2 text-2xl font-bold text-black dark:text-white">
+                  <div className="flex flex-grow flex-col items-start p-6">
+                    <h3 className="font-space-grotesk text-2xl font-bold text-ink transition-colors duration-300 group-hover:text-accent">
                       {project.title}
                     </h3>
-                    <p className="mb-4 ml-4 px-4 py-2 text-xs text-slate-800 dark:text-neutral-400">
+                    <p className="mt-2 mb-6 text-sm leading-relaxed text-muted">
                       {project.info}
                     </p>
-                  </div>
-                  <div className="mt-auto">
                     <HeroButton
                       key={index}
-                      className="mt-auto mb-4 ml-4 cursor-pointer px-4 py-2 text-lg"
+                      className="mt-auto cursor-pointer px-4 py-2 text-lg"
                     >
                       Show More
                     </HeroButton>

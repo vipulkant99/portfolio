@@ -3,6 +3,46 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Site colours. Change a colour here and it changes everywhere. */
+:root {
+  --c-page: #ffffff; /* page background */
+  --c-surface: #f4f6f9; /* cards, footer, scrolled menu */
+  --c-line: #d8dde6; /* borders and timeline lines */
+  --c-ink: #151a23; /* main text */
+  --c-muted: #525c6b; /* quieter text */
+  --c-accent: #0b7a94; /* icons, company names, active menu item */
+  --c-glow: #0e9fbf; /* hero border, cursor, button line */
+  --c-glow-soft: #3fb6d0; /* second shade in the hero border */
+  --c-btn: #151a23;
+  --c-btn-ink: #f4f6f9;
+}
+
+.dark {
+  --c-page: #0b0c11;
+  --c-surface: #14161d;
+  --c-line: #2a2e39;
+  --c-ink: #eef0f5;
+  --c-muted: #a1a8b6;
+  --c-accent: #67dcf3;
+  --c-glow: #67dcf3;
+  --c-glow-soft: #1c7f97;
+  --c-btn: #1f242f;
+  --c-btn-ink: #eef0f5;
+}
+
+@theme inline {
+  --color-page: var(--c-page);
+  --color-surface: var(--c-surface);
+  --color-line: var(--c-line);
+  --color-ink: var(--c-ink);
+  --color-muted: var(--c-muted);
+  --color-accent: var(--c-accent);
+  --color-glow: var(--c-glow);
+  --color-glow-soft: var(--c-glow-soft);
+  --color-btn: var(--c-btn);
+  --color-btn-ink: var(--c-btn-ink);
+}
+
 @theme {
   --font-inter: "Inter", sans-serif;
   --font-space-grotesk: "Space Grotesk", sans-serif;
@@ -30,6 +70,41 @@
   @keyframes scroll {
     to {
       transform: translate(calc(-50% - 0.5rem));
+    }
+  }
+}
+
+@layer base {
+  body {
+    background: var(--c-page);
+  }
+}
+
+/* Cyan border and glow on hover, used by the cards and back-to-top button */
+@utility glow-hover {
+  transition:
+    border-color 0.25s,
+    box-shadow 0.25s;
+
+  @media (hover: hover) {
+    &:hover {
+      border-color: var(--c-accent);
+      box-shadow: 0 8px 28px -8px
+        color-mix(in srgb, var(--c-accent) 45%, transparent);
+    }
+  }
+}
+
+@layer components {
+  /* Shared box for education, work, project and testimonial cards */
+  .card {
+    @apply glow-hover rounded-2xl border border-line bg-surface;
+  }
+
+  /* Hovering a skill fades the others in its row (mouse only, so taps don't stick) */
+  @media (hover: hover) {
+    .skill-row:has(li:hover) li:not(:hover) .skill-tile {
+      opacity: 0.35;
     }
   }
 }

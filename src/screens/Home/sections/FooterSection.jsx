@@ -1,6 +1,6 @@
 function FooterSection() {
   return (
-    <footer className="bg-neutral-100 p-2 text-sm text-slate-800 sm:text-xs dark:bg-neutral-900 dark:text-gray-400">
+    <footer className="bg-surface p-2 text-sm text-muted sm:text-xs">
       © Built from scratch using React & Tailwind by Vipul Kant Chaturvedi
     </footer>
   );

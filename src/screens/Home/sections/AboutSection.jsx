@@ -1,24 +1,19 @@
-import { AiOutlineTool } from "react-icons/ai";
-import { BsPersonCircle } from "react-icons/bs";
 import { MovingCards } from "../Components/MovingCards";
 import { BackendStacks, FrontendStacks } from "../../../util/constants";
+import { SectionHeading } from "../Components/SectionHeading";
 import { ScrollAnimation } from "../../ScrollAnimation";
 
 function AboutSection() {
-
   return (
     <div
       id="about"
-      className="relative flex min-h-screen flex-col overflow-hidden bg-white dark:bg-black"
+      className="relative flex min-h-screen flex-col overflow-hidden bg-page"
     >
       <ScrollAnimation>
         <div className="mt-28 flex flex-wrap items-center justify-center gap-2 px-4 sm:px-8 md:px-16">
-          <BsPersonCircle className="h-16 w-16 text-indigo-600 sm:h-20 sm:w-20 dark:text-indigo-400" />
-          <h1 className="font-space-grotesk text-center text-3xl tracking-normal text-slate-800 sm:text-4xl sm:tracking-wide md:text-5xl lg:text-6xl dark:text-slate-100">
-            About
-          </h1>
+          <SectionHeading title="About" />
         </div>
-        <p className="font-inter mt-8 px-4 text-center text-slate-800 sm:px-12 md:px-20 dark:text-slate-300">
+        <p className="mt-8 px-4 text-center font-inter text-ink sm:px-12 md:px-20">
           Full-stack developer with 3+ years of experience building mobile and
           web applications, from the first screen to the backend behind it. I
           currently work at HouzeGuru, an early-stage consumer tech startup,
@@ -30,16 +25,17 @@ function AboutSection() {
         </p>
         <div
           id="skills"
-          className="mx-16 mt-16 flex flex-wrap items-center justify-center gap-2"
+          className="mt-16 flex flex-wrap items-center justify-center gap-2 px-4"
         >
-          <AiOutlineTool className="h-16 w-16 text-indigo-600 sm:h-20 sm:w-20 dark:text-indigo-400" />
-          <h1 className="font-space-grotesk text-center text-3xl tracking-normal text-slate-800 sm:text-4xl sm:tracking-wide md:text-5xl lg:text-6xl dark:text-slate-100">
-            Technical Skills
-          </h1>
+          <SectionHeading title="Technical Skills" />
         </div>
 
-        <div className="relative mt-10 flex w-full flex-col items-center justify-center overflow-hidden rounded-md antialiased">
-          <MovingCards items={FrontendStacks} direction="right" speed="medium" />
+        <div className="relative mt-7 flex w-full flex-col items-center justify-center overflow-hidden rounded-md py-3 antialiased">
+          <MovingCards
+            items={FrontendStacks}
+            direction="right"
+            speed="medium"
+          />
           <MovingCards items={BackendStacks} direction="left" speed="medium" />
         </div>
       </ScrollAnimation>

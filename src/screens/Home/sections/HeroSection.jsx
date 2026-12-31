@@ -17,7 +17,7 @@ function HeroSection() {
   ];
 
   return (
-    <BackgroundGradient className="flex w-full items-center justify-center rounded-[22px] bg-neutral-100 px-4 py-12 dark:bg-neutral-900">
+    <BackgroundGradient className="flex w-full items-center justify-center rounded-[22px] bg-surface px-4 py-12">
       <div className="flex w-full max-w-screen-xl flex-col items-center px-4 text-center sm:px-6 md:px-8">
         <div className="w-full break-words">
           <TypewriterEffectSmooth words={words} />

@@ -17,7 +17,7 @@ export const TypewriterEffectSmooth = ({ words }) => {
               {word.text.map((char, index) => (
                 <span
                   key={`char-${index}`}
-                  className="text-[min(1.875rem,7.2vw)] tracking-wide text-neutral-800 text-shadow-lg text-shadow-white/20 sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl 2xl:text-8xl dark:text-white"
+                  className="text-[min(1.875rem,7.2vw)] tracking-wide text-ink text-shadow-lg text-shadow-white/20 sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl 2xl:text-8xl"
                   //word.className
                 >
                   {char}
@@ -72,8 +72,8 @@ export const TypewriterEffectSmooth = ({ words }) => {
           repeat: Infinity,
           repeatType: "reverse",
         }}
-        className="block h-[1em] w-[3px] rounded-sm bg-cyan-300 text-[min(1.875rem,7.2vw)] sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl 2xl:text-8xl"
-        // className="block h-24 w-[4px] rounded-sm bg-cyan-300"
+        className="block h-[1em] w-[3px] rounded-sm bg-glow text-[min(1.875rem,7.2vw)] sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl 2xl:text-8xl"
+        // className="block h-24 w-[4px] rounded-sm bg-glow"
         //cursorClassName
       ></motion.span>
     </div>
