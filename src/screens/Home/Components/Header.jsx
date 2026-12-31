@@ -73,7 +73,7 @@ export default function Header({ activeSection, className }) {
         {/* <h1 className="text-2xl font-semibold text-slate-100 font-inter">
           Your Name
         </h1> */}
-        <div className="md:hidden">
+        <div className="lg:hidden">
           <button onClick={() => setMenuOpen(!menuOpen)}>
             {menuOpen ? (
               <HiX size={24} className={isDark ? "text-white" : "text-black"} />
@@ -86,7 +86,7 @@ export default function Header({ activeSection, className }) {
           </button>
         </div>
 
-        <nav className="hidden items-center space-x-4 md:flex lg:space-x-8">
+        <nav className="hidden items-center space-x-8 lg:flex">
           <button onClick={toggleDarkMode}>
             {isDark ? (
               <div className="flex items-center justify-center hover:rounded-full hover:bg-line hover:p-2">
@@ -101,6 +101,7 @@ export default function Header({ activeSection, className }) {
           {[
             "about",
             "education",
+            "certificates",
             "experience",
             "projects",
             "testimonial",
@@ -117,7 +118,7 @@ export default function Header({ activeSection, className }) {
         </nav>
 
         {menuOpen && (
-          <div className="absolute top-full left-0 flex w-full flex-col space-y-4 bg-page pb-4 shadow-md md:hidden">
+          <div className="absolute top-full left-0 flex w-full flex-col space-y-4 bg-page pb-4 shadow-md lg:hidden">
             <button
               onClick={toggleDarkMode}
               className="mt-4 flex items-center justify-center"
@@ -131,6 +132,7 @@ export default function Header({ activeSection, className }) {
             {[
               "about",
               "education",
+              "certificates",
               "experience",
               "projects",
               "testimonial",

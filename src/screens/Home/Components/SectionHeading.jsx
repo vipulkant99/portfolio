@@ -7,6 +7,7 @@ import {
 } from "motion/react";
 import {
   PiBriefcaseDuotone,
+  PiCertificateDuotone,
   PiChatsCircleDuotone,
   PiGraduationCapDuotone,
   PiPaperPlaneTiltDuotone,
@@ -43,6 +44,11 @@ const icons = {
     Icon: PiGraduationCapDuotone,
     from: { y: -30, rotate: -25 },
     hover: { y: [0, -14, 0], rotate: [0, -22, 0], transition: soft },
+  },
+  Certifications: {
+    Icon: PiCertificateDuotone,
+    from: { scale: 0.4, rotate: -20 },
+    hover: { rotate: [0, -12, 10, 0], scale: [1, 1.15, 1], transition: soft },
   },
   "Work Experience": {
     Icon: PiBriefcaseDuotone,

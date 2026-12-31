@@ -120,6 +120,27 @@ export const EducationTimeline = [
   },
 ];
 
+export const certificates = [
+  {
+    name: "Supervised Machine Learning",
+    issuer: "DeepLearning.AI",
+    logo: "/certificates/deeplearning.png",
+    logoSize: "h-9 w-9",
+  },
+  {
+    name: "Introduction to Machine Learning with Python",
+    issuer: "IBM",
+    logo: "/certificates/ibm.svg",
+    logoSize: "w-11",
+  },
+  {
+    name: "NodeJS – The Complete Guide",
+    issuer: "Udemy",
+    logo: "/certificates/udemy.svg",
+    logoSize: "h-8",
+  },
+];
+
 export const WorkTimeline = [
   {
     index: 0,
@@ -138,7 +159,7 @@ export const WorkTimeline = [
     index: 1,
     start: "2022",
     time: "February 2022 – February 2024",
-    company: "ESPARSE MATRIX SOLUTIONS PVT LTD",
+    company: "Esparse Matrix Solutions Pvt. Ltd.",
     title: "Junior Flutter Developer",
     content: [
       "Developed production-grade Flutter applications with Firebase integrations.",
@@ -167,7 +188,7 @@ export const projectDetails = [
         src: "/techstack/expressjs.svg",
       },
       {
-        name: "MongoDb",
+        name: "MongoDB",
         src: "/techstack/mongo.svg",
       },
     ],
@@ -190,7 +211,7 @@ export const projectDetails = [
         src: "/techstack/expressjs.svg",
       },
       {
-        name: "MongoDb",
+        name: "MongoDB",
         src: "/techstack/mongo.svg",
       },
     ],
@@ -209,7 +230,7 @@ export const projectDetails = [
         src: "/techstack/expressjs.svg",
       },
       {
-        name: "MongoDb",
+        name: "MongoDB",
         src: "/techstack/mongo.svg",
       },
     ],
@@ -232,7 +253,7 @@ export const projectDetails = [
         src: "/techstack/expressjs.svg",
       },
       {
-        name: "MongoDb",
+        name: "MongoDB",
         src: "/techstack/mongo.svg",
       },
     ],
@@ -255,7 +276,7 @@ export const projectDetails = [
         src: "/techstack/expressjs.svg",
       },
       {
-        name: "MongoDb",
+        name: "MongoDB",
         src: "/techstack/mongo.svg",
       },
     ],
@@ -304,7 +325,7 @@ export const testimonialData = [
     link: "https://www.linkedin.com/in/varunpatel06/",
   },
   {
-    name: "eSparse Matrix solutions Private Limited",
+    name: "Esparse Matrix Solutions Pvt. Ltd.",
     title: "",
     img: "/testmonial/esparse.png",
     info: "During his tenure from February 2022 to February 2024, Vipul played a key role in developing and publishing mobile applications for both Google Play and App Store. His expertise in Flutter, Firebase integration, and API collaboration consistently elevated our projects.",
@@ -319,7 +340,7 @@ export const testimonialData = [
   },
   {
     name: "Vishalsingh Rajput",
-    title: "Director at eSparse Matrix solutions Private Limited",
+    title: "Director at Esparse Matrix Solutions Pvt. Ltd.",
     img: "/testmonial/vishal.jpeg",
     info: "Working with Vipul was a pleasure — his problem-solving skills, adaptability, and dedication stood out in every project. He approached challenges with creativity and delivered high-quality results on time.",
     link: "https://www.linkedin.com/in/vishalsingh-rajput-651a9925/",
