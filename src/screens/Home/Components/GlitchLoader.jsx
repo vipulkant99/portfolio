@@ -16,12 +16,12 @@ export const GlitchLoader = ({ text = "WELCOME TO MY PORTFOLIO..." }) => {
           ease: "linear",
           times: [0, 0.2, 0.5, 0.8, 1],
         }}
-        className="font-space-grotesk relative z-20 inline-block text-4xl font-bold tracking-widest text-black sm:text-5xl md:text-6xl lg:text-7xl dark:text-white"
+        className="font-space-grotesk relative z-20 inline-block text-4xl font-bold tracking-widest text-ink sm:text-5xl md:text-6xl lg:text-7xl"
       >
         {text}
       </motion.span>
       <motion.span
-        className="font-space-grotesk absolute inset-0 text-4xl tracking-widest text-[#00e571]/50 blur-[0.5px] sm:text-5xl md:text-6xl lg:text-7xl dark:text-[#00e571]"
+        className="font-space-grotesk absolute inset-0 text-4xl tracking-widest text-glow/50 blur-[0.5px] sm:text-5xl md:text-6xl lg:text-7xl dark:text-glow"
         animate={{
           x: [-2, 4, -3, 1.5, -2],
           y: [-2, 4, -8, 1.5, -2],
@@ -38,7 +38,7 @@ export const GlitchLoader = ({ text = "WELCOME TO MY PORTFOLIO..." }) => {
         {text}
       </motion.span>
       <motion.span
-        className="font-space-grotesk absolute inset-0 text-4xl tracking-widest text-[#8b00ff]/50 sm:text-5xl md:text-6xl lg:text-7xl dark:text-[#8b00ff]"
+        className="font-space-grotesk absolute inset-0 text-4xl tracking-widest text-accent/50 sm:text-5xl md:text-6xl lg:text-7xl dark:text-accent"
         animate={{
           x: [0, 1, -1.5, 1.5, -1, 0],
           y: [0, -1, 8, -0.5, 0],

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import Header from "./Components/Header";
 import AboutSection from "./sections/AboutSection";
 import EducationSection from "./sections/EducationSection";
+import WorkSection from "./sections/WorkSection";
 import HeroSection from "./sections/HeroSection";
 import ProjectSection from "./sections/ProjectSection";
 import TestimonialSection from "./sections/TestimonialSection";
@@ -20,6 +21,7 @@ function Home() {
     const sections = [
       "hero",
       "about",
+      "education",
       "experience",
       "projects",
       "testimonial",
@@ -54,7 +56,7 @@ function Home() {
             : ""
         }`}
       ></div>
-      <div className={isDark ? "dark bg-white dark:bg-black" : ""}>
+      <div className={isDark ? "dark bg-page" : ""}>
         <Header
           className={`${currentProject ? "hidden" : ""}`}
           activeSection={activeSection}
@@ -62,7 +64,7 @@ function Home() {
         <div>
           <section
             id="hero"
-            className="flex min-h-screen items-center justify-center bg-white sm:h-screen dark:bg-black"
+            className="flex min-h-screen items-center justify-center bg-page sm:h-screen"
           >
             <HeroSection />
           </section>
@@ -71,8 +73,12 @@ function Home() {
             <AboutSection />
           </section>
 
-          <section id="experience">
+          <section id="education">
             <EducationSection />
+          </section>
+
+          <section id="experience">
+            <WorkSection />
           </section>
 
           <section id="projects" className="min-h-screen">
@@ -90,14 +96,19 @@ function Home() {
           </section>
 
           {isTop && (
-            <div
-              className="fixed right-6 bottom-6 z-40 flex h-12 w-12 cursor-pointer items-center justify-center rounded-full bg-neutral-900 p-1 sm:h-16 sm:w-16"
+            <button
+              type="button"
+              aria-label="Back to top"
+              className="glow-hover group fixed right-6 bottom-6 z-40 flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-line bg-btn p-1 text-btn-ink sm:h-16 sm:w-16"
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             >
-              <HiArrowNarrowUp size={36} color="white" />
-            </div>
+              <HiArrowNarrowUp
+                size={36}
+                className="transition duration-300 group-hover:-translate-y-1 group-hover:text-glow"
+              />
+            </button>
           )}
-          <div className="top-0 z-0 h-0.5 w-full bg-gradient-to-r from-neutral-900 via-cyan-400 to-neutral-900" />
+          <div className="top-0 z-0 h-0.5 w-full bg-gradient-to-r from-line via-glow to-line" />
           <FooterSection />
         </div>
       </div>
