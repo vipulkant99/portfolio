@@ -6,7 +6,6 @@ import EducationSection from "./sections/EducationSection";
 import HeroSection from "./sections/HeroSection";
 import ProjectSection from "./sections/ProjectSection";
 import TestimonialSection from "./sections/TestimonialSection";
-import ContactSection from "./sections/ContactSection";
 import { HiArrowNarrowUp } from "react-icons/hi";
 import FooterSection from "./sections/FooterSection";
 import SocialGridSection from "./sections/SocialGridSection";
@@ -94,9 +93,6 @@ function Home() {
             <SocialGridSection />
           </section>
 
-          {/* <section id="contact">
-            <ContactSection />
-          </section> */}
           {isTop && (
             <div
               className="fixed right-6 bottom-6 z-[9999] flex h-12 w-12 cursor-pointer items-center justify-center rounded-full bg-neutral-900 p-1 sm:h-16 sm:w-16"
