@@ -1,6 +1,5 @@
 import { TbError404 } from "react-icons/tb";
 import HeroButton from "./Home/Components/HeroButton";
-import { div } from "motion/react-client";
 import { useDarkMode } from "./Home/hook/useDarkMode";
 import { useNavigate } from "react-router-dom";
 

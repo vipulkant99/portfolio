@@ -1,5 +1,4 @@
-import { motion, stagger, useAnimate, useInView } from "motion/react";
-import { useEffect } from "react";
+import { motion } from "motion/react";
 
 export const TypewriterEffectSmooth = ({ words }) => {
   // split text inside of words into array of characters

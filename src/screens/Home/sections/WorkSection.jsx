@@ -60,7 +60,7 @@ function WorkSection() {
                   <div className="mt-8 border border-gray-100" />
                   <ul className="mt-6 list-inside list-disc space-y-2 text-slate-800 dark:text-slate-200">
                     {item.content.map((desc) => {
-                      return <li>{desc}</li>;
+                      return <li key={desc}>{desc}</li>;
                     })}
                   </ul>
                 </span>

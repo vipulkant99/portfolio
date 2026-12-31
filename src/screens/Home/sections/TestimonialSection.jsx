@@ -3,11 +3,8 @@ import { ScrollAnimation } from "../../ScrollAnimation";
 import { testimonialData } from "../../../util/constants";
 
 import { motion } from "motion/react";
-import { useDarkMode } from "../hook/useDarkMode";
 
 function TestimonialSection() {
-  const { isDark } = useDarkMode();
-
   return (
     <div
       id="testimonial"
@@ -23,6 +20,7 @@ function TestimonialSection() {
         <div className="mt-10 mb-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {testimonialData.map((data) => (
             <motion.div
+              key={data.name}
               whileHover={{
                 y: -10,
               }}
