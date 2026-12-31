@@ -1,5 +1,5 @@
 import { IoRocketOutline } from "react-icons/io5";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "motion/react";
 
 import HeroButton from "../Components/HeroButton";
@@ -7,11 +7,9 @@ import { ScrollAnimation } from "../../ScrollAnimation";
 import { projectDetails } from "../../../util/constants";
 import SingleProject from "../Components/SingleProject";
 import { useOutsideClick } from "../hook/useOutsideClick";
-import { useDarkMode } from "../hook/useDarkMode";
 
 function ProjectSection({ currentProject, setCurrentProject }) {
   const ref = useRef(null);
-  const { isDark } = useDarkMode();
   //const id = useId();
 
   useEffect(() => {
@@ -71,6 +69,7 @@ function ProjectSection({ currentProject, setCurrentProject }) {
             {projectDetails.map((project, index) => {
               return (
                 <motion.div
+                  key={project.title}
                   whileHover={{
                     y: -10,
                   }}

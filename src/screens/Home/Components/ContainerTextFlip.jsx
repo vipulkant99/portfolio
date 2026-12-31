@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { motion } from "motion/react";
 
 export function ContainerTextFlip({
-  words = ["Mobile Developer.", "Software Developer.", "Full Stack Developer."],
+  words = ["Mobile Developer", "Software Developer", "Full-Stack Developer | GenAI"],
   interval = 3000,
   animationDuration = 700,
 }) {
@@ -41,7 +41,7 @@ export function ContainerTextFlip({
       layoutId={`words-here-${id}`}
       animate={{ width }}
       transition={{ duration: animationDuration / 2000 }}
-      className="relative inline-block rounded-2xl pt-2 pb-3 text-center text-base font-bold text-black shadow-[inset_0_-1px_#d1d5db,inset_0_0_0_1px_#d1d5db,_0_4px_8px_#d1d5db] sm:text-2xl md:text-4xl lg:text-5xl xl:text-6xl dark:text-white dark:shadow-[inset_0_0_0_1px_hsla(205,89%,46%,.24),_0_4px_8px_#00000052]"
+      className="relative inline-block rounded-2xl pt-2 pb-3 text-center text-base font-bold text-black shadow-[inset_0_-1px_#d1d5db,inset_0_0_0_1px_#d1d5db,_0_4px_8px_#d1d5db] sm:text-2xl md:text-4xl lg:text-[2.75rem] xl:text-[3.25rem] 2xl:text-6xl dark:text-white dark:shadow-[inset_0_0_0_1px_hsla(205,89%,46%,.24),_0_4px_8px_#00000052]"
       key={words[currentWordIndex]}
     >
       <motion.div

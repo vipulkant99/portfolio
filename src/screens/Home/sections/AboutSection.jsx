@@ -1,12 +1,10 @@
 import { AiOutlineTool } from "react-icons/ai";
 import { BsPersonCircle } from "react-icons/bs";
 import { MovingCards } from "../Components/MovingCards";
-import { TechStacks } from "../../../util/constants";
+import { BackendStacks, FrontendStacks } from "../../../util/constants";
 import { ScrollAnimation } from "../../ScrollAnimation";
-import { useDarkMode } from "../hook/useDarkMode";
 
 function AboutSection() {
-  const { isDark } = useDarkMode();
 
   return (
     <div
@@ -21,15 +19,14 @@ function AboutSection() {
           </h1>
         </div>
         <p className="font-inter mt-8 px-4 text-center text-slate-800 sm:px-12 md:px-20 dark:text-slate-300">
-          Software Developer with 2+ years of experience building scalable
-          cross-platform mobile applications using Flutter and Dart. Proficient
-          in backend development with Node.js, REST API design, and cloud
-          services including Firebase and Google Cloud Platform. Experienced in
-          state management tools such as Provider and BLoC for mobile app
-          development. Skilled in version control using Git, with strong
-          problem-solving, communication, and teamwork skills. Passionate about
-          integrating AI/ML technologies to deliver innovative software
-          solutions.
+          Full-stack developer with 3+ years of experience building mobile and
+          web applications, from the first screen to the backend behind it. I
+          currently work at HouzeGuru, an early-stage consumer tech startup,
+          where I build Flutter apps and Node.js services for A Wise Home, an
+          AI-powered home management platform for Indian families. I work mainly
+          with Flutter, Node.js and PostgreSQL, and I'm increasingly focused on
+          backend engineering and applied GenAI, including LLM-based systems and
+          RAG pipelines.
         </p>
         <div
           id="skills"
@@ -42,8 +39,8 @@ function AboutSection() {
         </div>
 
         <div className="relative mt-10 flex w-full flex-col items-center justify-center overflow-hidden rounded-md antialiased">
-          <MovingCards items={TechStacks} direction="right" speed="medium" />
-          <MovingCards items={TechStacks} direction="left" speed="medium" />
+          <MovingCards items={FrontendStacks} direction="right" speed="medium" />
+          <MovingCards items={BackendStacks} direction="left" speed="medium" />
         </div>
       </ScrollAnimation>
     </div>

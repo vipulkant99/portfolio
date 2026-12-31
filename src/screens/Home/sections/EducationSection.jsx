@@ -1,7 +1,4 @@
-import { BsPersonCircle } from "react-icons/bs";
 import { HiOutlineAcademicCap } from "react-icons/hi";
-import { MdOutlineCastForEducation } from "react-icons/md";
-import { RiBriefcase2Fill } from "react-icons/ri";
 import { motion } from "motion/react";
 
 import WorkSection from "./WorkSection";
