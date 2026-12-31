@@ -1,7 +1,8 @@
 import { FaGithub } from "react-icons/fa6";
 import { IoNewspaperOutline } from "react-icons/io5";
 
-export const TechStacks = [
+// Languages, frontend and version control
+export const FrontendStacks = [
   {
     name: "Dart",
     src: "/techstack/dart.svg",
@@ -9,6 +10,10 @@ export const TechStacks = [
   {
     name: "Javascript",
     src: "/techstack/js.svg",
+  },
+  {
+    name: "TypeScript",
+    src: "/techstack/typescript.svg",
   },
   {
     name: "Python",
@@ -31,6 +36,26 @@ export const TechStacks = [
     src: "/techstack/flutter.svg",
   },
   {
+    name: "React.js",
+    src: "/techstack/reactjs.svg",
+  },
+  {
+    name: "Next.js",
+    src: "/techstack/nextjs.svg",
+  },
+  {
+    name: "Git",
+    src: "/techstack/git.svg",
+  },
+  {
+    name: "Github",
+    src: "/techstack/github.svg",
+  },
+];
+
+// Backend, databases, cloud and AI
+export const BackendStacks = [
+  {
     name: "Node.js",
     src: "/techstack/node.svg",
   },
@@ -39,10 +64,9 @@ export const TechStacks = [
     src: "/techstack/expressjs.svg",
   },
   {
-    name: "React.js",
-    src: "/techstack/reactjs.svg",
+    name: "PostgreSQL",
+    src: "/techstack/postgresql.svg",
   },
-
   {
     name: "Mongo DB",
     src: "/techstack/mongo.svg",
@@ -60,12 +84,24 @@ export const TechStacks = [
     src: "/techstack/supabase.svg",
   },
   {
-    name: "Git",
-    src: "/techstack/git.svg",
+    name: "Docker",
+    src: "/techstack/docker.svg",
   },
   {
-    name: "Github",
-    src: "/techstack/github.svg",
+    name: "GCP",
+    src: "/techstack/gcp.svg",
+  },
+  {
+    name: "Linux",
+    src: "/techstack/linux.svg",
+  },
+  {
+    name: "OpenAI API",
+    src: "/techstack/openai.svg",
+  },
+  {
+    name: "LangChain",
+    src: "/techstack/langchain.svg",
   },
 ];
 
@@ -73,13 +109,13 @@ export const EducationTimeline = [
   {
     start: "2017",
     time: "2017 - 2020",
-    degree: "Bachelor's Of Computer Applications (BCA)",
+    degree: "Bachelor of Computer Applications (BCA)",
     company: "GLA University",
   },
   {
     start: "2020",
     time: "2020 - 2022",
-    degree: "Masters's Of Computer Applications (MCA)",
+    degree: "Master of Computer Applications (MCA)",
     company: "GLA University",
   },
 ];
@@ -89,28 +125,17 @@ export const WorkTimeline = [
     index: 0,
     start: "2025",
     time: "September 2025 – Present",
-    company: "HouzeGuru Technologies Pvt. Ltd. ",
+    company: "HouzeGuru Technologies Pvt. Ltd.",
     title: "Software Consultant",
     content: [
-      "Developing cross-platform mobile applications using Flutter for iOS and Android.",
-      "Building backend services using Node.js with PostgreSQL and REST API integrations.",
-      "Collaborating with product and tech teams using GitHub-based workflows.",
+      "Built the Calendar module end-to-end, covering the Flutter UI and the Node.js/Express REST APIs.",
+      "Developed the Location Tracking module in Flutter, with consent-based tracking and geofencing alerts.",
+      "Built REST APIs across multiple modules using Node.js, Express and PostgreSQL.",
+      "Resolved UI and functional bugs beyond my core modules.",
     ],
   },
   {
     index: 1,
-    start: "2024",
-    time: "February 2024 – September 2025",
-    company: "Freelance Software Developer & Technical Upskilling",
-    title: "Freelance",
-    content: [
-      "Prepared for the GATE examination while strengthening core computer science fundamentals.",
-      "Worked with small organizations and individual clients on short-term Flutter and backend development work.",
-      "Built full-stack applications using Flutter, Node.js, and databases, and explored GenAI integrations to enhance application functionality.",
-    ],
-  },
-  {
-    index: 2,
     start: "2022",
     time: "February 2022 – February 2024",
     company: "ESPARSE MATRIX SOLUTIONS PVT LTD",
@@ -127,7 +152,7 @@ export const projectDetails = [
   {
     title: "Avinya",
     image: "/project/avinya.png",
-    info: "Avinya is an app for instructors, schools, coaching centers, and anybody else looking to digitise and organize their teachings. This app is focused for students where they can watch their classes, give quizes and view or download there study materials as well.",
+    info: "A learning app for schools, coaching centers and instructors. Students can watch their classes, take quizzes, and view or download study materials.",
     techStack: [
       {
         name: "Flutter",
@@ -150,7 +175,7 @@ export const projectDetails = [
   {
     title: "Avinya Admin",
     image: "/project/avinya_admin.png",
-    info: "Avinya is an app for instructors, schools, coaching centers, and anybody else looking to digitise and organize their teachings. This admin app is focused for teachers where they can watch post their lectures give notes and post quiz questions for students",
+    info: "The teacher's side of Avinya, where instructors can post lectures, share notes and create quizzes for their students.",
     techStack: [
       {
         name: "Flutter",
@@ -173,7 +198,7 @@ export const projectDetails = [
   {
     title: "Node Shop",
     image: "/project/node-shop.png",
-    info: "Node Shop is a scalable e-commerce backend using Node.js, Express.js, and MongoDB, with WebSocket integration for real-time order status and inventory updates. Designed and developed RESTful APIs for product, user, and cart management.Integrated Stripe for secure payments and implemented role-based access control for admin and users.",
+    info: "Node Shop is a scalable e-commerce backend using Node.js, Express.js, and MongoDB, with WebSocket integration for real-time order status and inventory updates. Designed and developed RESTful APIs for product, user, and cart management. Integrated Stripe for secure payments and implemented role-based access control for admin and users.",
     techStack: [
       {
         name: "Node.js",
@@ -192,7 +217,7 @@ export const projectDetails = [
   {
     title: "LA Logistics",
     image: "/project/la.png",
-    info: "LA Logistics is an application for logistics companies and anybody else looking to digitise and organize their teachings. This application is mostly used by delivery boys to update package, track package location and scan packages as well.",
+    info: "A delivery app for logistics companies. Delivery staff can scan packages, update their status and track their location.",
     techStack: [
       {
         name: "Flutter",
@@ -215,7 +240,7 @@ export const projectDetails = [
   {
     title: "LA Logistics Office",
     image: "/project/la_office.png",
-    info: "LA Logistics is an application for logistics companies and anybody else looking to digitise and organize their teachings. This application is mostly used by admins to track delivery guy location, update packages and allote new package, update and delete package as well.",
+    info: "The admin side of LA Logistics, where office staff can track delivery staff, assign new packages, and update or remove existing ones.",
     techStack: [
       {
         name: "Flutter",
