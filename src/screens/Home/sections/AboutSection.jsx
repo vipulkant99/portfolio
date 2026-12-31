@@ -6,7 +6,6 @@ import { ScrollAnimation } from "../../ScrollAnimation";
 function AboutSection() {
   return (
     <div
-      id="about"
       className="relative flex min-h-screen flex-col overflow-hidden bg-page"
     >
       <ScrollAnimation>

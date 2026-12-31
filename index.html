@@ -3,8 +3,23 @@
 
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="/logo.png" />
+  <meta name="description" content="Full-stack developer with 3+ years of experience building mobile and web apps with Flutter, Node.js and PostgreSQL, now focused on GenAI." />
+  <link rel="icon" type="image/png" sizes="256x256" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ffffff" />
+  <script>
+    // Set dark mode before the first paint, so the page and Safari's bars don't start white
+    (function () {
+      var stored = localStorage.getItem("theme");
+      var dark = stored
+        ? stored === "dark"
+        : matchMedia("(prefers-color-scheme: dark)").matches;
+      if (!dark) return;
+      document.documentElement.classList.add("dark");
+      document.querySelector('meta[name="theme-color"]').content = "#0b0c11";
+    })();
+  </script>
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@vipulkant99" />

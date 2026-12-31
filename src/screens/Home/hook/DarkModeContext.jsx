@@ -18,6 +18,9 @@ function DarkModeProvider({ children }) {
       root.classList.remove("dark");
       localStorage.setItem("theme", "light");
     }
+    // Match the browser bars to the page colour
+    document.querySelector('meta[name="theme-color"]').content =
+      getComputedStyle(root).getPropertyValue("--c-page").trim();
   }, [isDark]);
 
   function toggleDarkMode() {
