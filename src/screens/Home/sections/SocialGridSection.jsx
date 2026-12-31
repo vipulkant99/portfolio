@@ -3,35 +3,36 @@ import { ScrollAnimation } from "../../ScrollAnimation";
 import { HiOutlineMail } from "react-icons/hi";
 import { socials } from "../../../util/constants";
 
+// Desktop shows 3 cards on top and 2 centered below. On tablets the last card
+// sits alone, so it is centered too.
+const cardPosition = {
+  3: "lg:col-start-2",
+  4: "md:col-span-2 md:w-1/2 md:justify-self-center lg:w-auto lg:justify-self-stretch",
+};
+
 const SocialCard = ({ title, description, icon, index, href, color }) => (
-  <a 
-    href={href} 
-    target="_blank" 
+  <a
+    href={href}
+    target="_blank"
     rel="noopener noreferrer"
-    className={`flex flex-col py-12 relative group dark:border-neutral-800 ${
-      index % 4 !== 3 ? "lg:border-r" : ""
-    } ${
-      index < 4 ? "lg:border-b" : ""
-    } ${
-      index % 4 === 0 ? "lg:border-l" : ""
-    } border-b md:border-b-0 transition-colors duration-300`}
+    className={`group relative -mt-px -ml-px flex flex-col items-center border py-12 text-center transition-colors duration-300 lg:col-span-2 dark:border-neutral-800 ${cardPosition[index] ?? ""}`}
   >
-    <div className={`opacity-0 group-hover:opacity-100 transition duration-300 group absolute inset-0 h-full w-full bg-gradient-to-t pointer-events-none ${color} to-transparent ${
-      index >= 4 ? "bg-gradient-to-b" : ""
-    }`} />
-    
-    <div className="mb-6 relative z-10 px-10 text-slate-800 dark:text-slate-200">
+    <div
+      className={`pointer-events-none absolute inset-0 h-full w-full bg-gradient-to-t opacity-0 transition duration-300 group-hover:opacity-100 ${color} to-transparent`}
+    />
+
+    <div className="relative z-10 mb-6 px-10 text-slate-800 dark:text-slate-200">
       {icon}
     </div>
-    
-    <div className="text-xl font-semibold mb-2 relative z-10 px-10">
-      <div className="absolute left-0 inset-y-0 h-8 w-1.5 rounded-tr-full rounded-br-full bg-neutral-200 dark:bg-neutral-800 group-hover:bg-indigo-500 transition-all duration-300" />
-      <span className="group-hover:translate-x-3 transition-transform duration-300 inline-block text-slate-900 dark:text-white font-space-grotesk">
+
+    <div className="relative z-10 mb-2 w-full px-10 text-xl font-semibold">
+      <div className="absolute inset-y-0 left-0 h-8 w-1.5 rounded-tr-full rounded-br-full bg-neutral-200 transition-all duration-300 group-hover:bg-indigo-500 dark:bg-neutral-800" />
+      <span className="font-space-grotesk inline-block text-slate-900 transition-transform duration-300 group-hover:translate-x-3 dark:text-white">
         {title}
       </span>
     </div>
-    
-    <p className="text-sm text-slate-500 dark:text-neutral-400 max-w-xs relative z-10 px-10 leading-relaxed font-inter">
+
+    <p className="font-inter relative z-10 max-w-xs px-10 text-sm leading-relaxed text-slate-500 dark:text-neutral-400">
       {description}
     </p>
   </a>
@@ -54,7 +55,7 @@ function SocialGridSection() {
             </p>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 relative z-10 py-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 relative z-10 py-10">
             {socials.map((social, index) => (
               <SocialCard key={index} {...social} index={index} />
             ))}

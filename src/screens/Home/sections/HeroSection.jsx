@@ -23,7 +23,7 @@ function HeroSection() {
           <TypewriterEffectSmooth words={words} />
         </div>
 
-        <div className="w-full overflow-x-auto">
+        <div className="-mb-3 w-full overflow-hidden pb-3">
           <ContainerTextFlip />
         </div>
 

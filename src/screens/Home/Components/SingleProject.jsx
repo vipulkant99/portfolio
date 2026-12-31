@@ -2,7 +2,7 @@ import { RiCloseCircleLine } from "react-icons/ri";
 import { AnimatedTooltip } from "./AnimatedTooltip";
 function SingleProject({ currentProject, onClick, ref }) {
   return (
-    <div className="fixed inset-0 z-10 flex h-full w-full items-center justify-center overflow-hidden bg-black/50 backdrop-blur-sm">
+    <div className="fixed inset-0 z-50 flex h-full w-full items-center justify-center overflow-hidden bg-black/50 backdrop-blur-sm">
       <div
         ref={ref}
         className="mb-24 flex w-full max-w-[500px] flex-col items-start justify-start rounded-xl bg-white hover:shadow-lg hover:shadow-neutral-400/50 dark:bg-neutral-950"
@@ -31,17 +31,6 @@ function SingleProject({ currentProject, onClick, ref }) {
         <div className="mx-4 my-4 flex flex-wrap gap-2">
           <AnimatedTooltip items={currentProject.techStack} />
         </div>
-        {/* <div className="my-4 mx-4 flex gap-1">
-          {currentProject.techStack.map((tech) => (
-            <div className="bg-white rounded-full flex items-center justify-center p-2">
-              <img
-                src={tech.src}
-                alt={tech.name}
-                className="h-8 w-8 object-fill"
-              />
-            </div>
-          ))}
-        </div> */}
       </div>
     </div>
   );

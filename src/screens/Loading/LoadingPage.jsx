@@ -8,7 +8,7 @@ function LoadingPage() {
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      navigate("/home");
+      navigate("/home", { replace: true });
     }, 3000);
 
     return () => clearTimeout(timer);
