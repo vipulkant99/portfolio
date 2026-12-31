@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { ScrollAnimation } from "../ScrollAnimation";
 import Header from "./Components/Header";
 import AboutSection from "./sections/AboutSection";
 import EducationSection from "./sections/EducationSection";
@@ -18,35 +17,32 @@ function Home() {
   let isTop = activeSection !== "hero";
 
   useEffect(() => {
-    const sections = ["hero", "about", "experience", "projects", "contact"];
-    const observers = [];
+    const sections = [
+      "hero",
+      "about",
+      "experience",
+      "projects",
+      "testimonial",
+      "contact",
+    ];
+
+    // Shrink the detection area to a line across the middle of the screen, so
+    // the active section is whichever one crosses it, however tall it is.
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActiveSection(entry.target.id);
+        });
+      },
+      { rootMargin: "-50% 0px -50% 0px" },
+    );
 
     sections.forEach((id) => {
       const element = document.getElementById(id);
-      if (!element) return;
-
-      const observer = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting) {
-            if (id === "hero") {
-              setActiveSection("hero");
-            } else {
-              setActiveSection(id);
-            }
-          }
-        },
-        {
-          threshold: window.innerWidth < 640 ? 0.3 : 0.6,
-        },
-      );
-
-      observer.observe(element);
-      observers.push(observer);
+      if (element) observer.observe(element);
     });
 
-    return () => {
-      observers.forEach((observer) => observer.disconnect());
-    };
+    return () => observer.disconnect();
   }, []);
 
   return (
@@ -95,7 +91,7 @@ function Home() {
 
           {isTop && (
             <div
-              className="fixed right-6 bottom-6 z-[9999] flex h-12 w-12 cursor-pointer items-center justify-center rounded-full bg-neutral-900 p-1 sm:h-16 sm:w-16"
+              className="fixed right-6 bottom-6 z-40 flex h-12 w-12 cursor-pointer items-center justify-center rounded-full bg-neutral-900 p-1 sm:h-16 sm:w-16"
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             >
               <HiArrowNarrowUp size={36} color="white" />

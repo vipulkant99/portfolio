@@ -26,9 +26,9 @@ function TestimonialSection() {
               whileHover={{
                 y: -10,
               }}
-              className="group relative mx-8 my-6 flex flex-col items-start justify-start hover:z-10 hover:rounded-xl hover:shadow-md hover:shadow-neutral-800/50 dark:hover:shadow-neutral-400/50"
+              className="group relative mx-8 my-6 flex flex-col items-start justify-start pt-4 hover:z-10 hover:rounded-xl hover:shadow-[0_0_8px_1px_black] hover:shadow-neutral-800/50 dark:hover:shadow-neutral-400/50"
             >
-              <h4 className="font-inter text-md ml-4 font-light text-slate-800 dark:text-white">
+              <h4 className="font-inter text-md mx-4 font-light text-slate-800 dark:text-white">
                 {data.info}
               </h4>
               <div className="mt-auto ml-4 flex items-start pt-4">

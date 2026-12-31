@@ -1,4 +1,4 @@
-import { FaGithub, FaUpwork } from "react-icons/fa6";
+import { FaGithub } from "react-icons/fa6";
 import { IoNewspaperOutline } from "react-icons/io5";
 
 export const TechStacks = [
@@ -310,13 +310,6 @@ export const socials = [
     color: "from-blue-600/10",
   },
   {
-    title: "X",
-    description: "@vipulkant99",
-    href: "https://x.com/vipulkant99",
-    icon: <img src="/socials/x.svg" alt="X" className="h-12 w-12 object-contain dark:invert" />,
-    color: "from-neutral-900/80",
-  },
-  {
     title: "Github",
     description: "vipulkant99",
     href: "https://github.com/vipulkant99",
@@ -324,32 +317,18 @@ export const socials = [
     color: "from-neutral-900/80",
   },
   {
-    title: "Reddit",
-    description: "u/MrStark-_-7",
-    href: "https://www.reddit.com/user/MrStark-_-7/",
-    icon: <img src="/socials/reddit.svg" alt="Reddit" className="h-12 w-12 object-contain" />,
-    color: "from-orange-600/10",
-  },
-  {
-    title: "Discord",
-    description: "stark._.7",
-    href: "https://discord.com/users/687695105544814684",
-    icon: <img src="/socials/discord.svg" alt="Discord" className="h-12 w-12 object-contain" />,
-    color: "from-indigo-600/10",
-  },
-  {
-    title: "Google",
+    title: "Email",
     description: "vcvedi99@gmail.com",
     href: "mailto:vcvedi99@gmail.com",
     icon: <img src="/socials/google.svg" alt="Google" className="h-12 w-12 object-contain" />,
     color: "from-yellow-500/10",
   },
   {
-    title: "Upwork",
-    description: "Vipul Kant C.",
-    href: "https://www.upwork.com/freelancers/~016f063fc2fc12fedc",
-    icon: <FaUpwork className="h-12 w-12 text-green-500" />,
-    color: "from-green-600/10",
+    title: "X",
+    description: "@vipulkant99",
+    href: "https://x.com/vipulkant99",
+    icon: <img src="/socials/x.svg" alt="X" className="h-12 w-12 object-contain dark:invert" />,
+    color: "from-neutral-900/80",
   },
   {
     title: "Resume",

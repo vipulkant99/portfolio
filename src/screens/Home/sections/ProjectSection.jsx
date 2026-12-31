@@ -15,20 +15,22 @@ function ProjectSection({ currentProject, setCurrentProject }) {
   //const id = useId();
 
   useEffect(() => {
+    if (!currentProject) return;
+
     function onKeyDown(event) {
       if (event.key === "Escape") {
-        setCurrentProject(false);
+        setCurrentProject(null);
       }
     }
 
-    if (currentProject && typeof active === "object") {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "auto";
-    }
-
+    // Freeze the page while the popup is open
+    document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKeyDown);
+    };
   }, [currentProject, setCurrentProject]);
 
   useOutsideClick(ref, () => setCurrentProject(null));
@@ -41,7 +43,7 @@ function ProjectSection({ currentProject, setCurrentProject }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-10 h-full w-full bg-black/20"
+            className="fixed inset-0 z-50 h-full w-full bg-black/20"
           />
         )}
       </AnimatePresence>
