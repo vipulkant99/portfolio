@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import Header from "./Components/Header";
 import AboutSection from "./sections/AboutSection";
 import EducationSection from "./sections/EducationSection";
+import CertificatesSection from "./sections/CertificatesSection";
 import WorkSection from "./sections/WorkSection";
 import HeroSection from "./sections/HeroSection";
 import ProjectSection from "./sections/ProjectSection";
@@ -22,6 +23,7 @@ function Home() {
       "hero",
       "about",
       "education",
+      "certificates",
       "experience",
       "projects",
       "testimonial",
@@ -75,6 +77,10 @@ function Home() {
 
           <section id="education">
             <EducationSection />
+          </section>
+
+          <section id="certificates">
+            <CertificatesSection />
           </section>
 
           <section id="experience">
