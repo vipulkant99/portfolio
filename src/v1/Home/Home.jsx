@@ -10,6 +10,7 @@ import TestimonialSection from "./sections/TestimonialSection";
 import { HiArrowNarrowUp } from "react-icons/hi";
 import FooterSection from "./sections/FooterSection";
 import SocialGridSection from "./sections/SocialGridSection";
+import VersionTwoButton from "./Components/VersionTwoButton";
 import { useDarkMode } from "./hook/useDarkMode";
 
 function Home() {
@@ -100,6 +101,9 @@ function Home() {
           <section id="contact">
             <SocialGridSection />
           </section>
+
+          {/* It gets its onClick when version 2 is ready */}
+          <VersionTwoButton raised={isTop} />
 
           {isTop && (
             <button

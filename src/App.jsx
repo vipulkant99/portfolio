@@ -1,8 +1,8 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
-import LoadingPage from "./screens/Loading/LoadingPage";
-import Home from "./screens/Home/Home";
-import { DarkModeProvider } from "./screens/Home/hook/DarkModeContext";
-import PageNotFound from "./screens/PageNotFound";
+import LoadingPage from "./v1/Loading/LoadingPage";
+import Home from "./v1/Home/Home";
+import { DarkModeProvider } from "./v1/Home/hook/DarkModeContext";
+import PageNotFound from "./v1/PageNotFound";
 
 function App() {
   return (

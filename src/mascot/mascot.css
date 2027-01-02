@@ -1,0 +1,370 @@
+/* Movements that never stop: breathing, blinking and swinging legs */
+.mascot {
+  overflow: visible;
+}
+.mascot-body {
+  animation: mascot-body 3.8s var(--mascot-delay, 0s) ease-in-out infinite;
+}
+@keyframes mascot-body {
+  50% {
+    transform: scaleY(1.016);
+  }
+}
+
+.mascot-blink {
+  animation: mascot-blink 4.6s var(--mascot-delay, 0s) infinite;
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+@keyframes mascot-blink {
+  0%,
+  95%,
+  100% {
+    transform: none;
+  }
+  97.5% {
+    transform: scaleY(0.1);
+  }
+}
+
+.mascot-leg-left,
+.mascot-leg-right {
+  animation: mascot-leg 2.6s var(--mascot-delay, 0s) ease-in-out infinite;
+}
+.mascot-leg-right {
+  animation-delay: calc(var(--mascot-delay, 0s) - 1.3s);
+}
+@keyframes mascot-leg {
+  0%,
+  100% {
+    transform: rotate(9deg);
+  }
+  50% {
+    transform: rotate(-9deg);
+  }
+}
+
+/* The eyes can look around: set these two to a few pixels */
+.mascot-eyes {
+  transform: translate(var(--mascot-look-x, 0px), var(--mascot-look-y, 0px));
+}
+
+/* Hidden until the certificate shines and the letter opens */
+.mascot-spark {
+  opacity: 0;
+}
+.mascot-flap-open {
+  transform: scaleY(0);
+}
+
+/* The small animation of each pose. It runs while "mascot-play" is set */
+.mascot-play .mascot-wave {
+  animation: mascot-wave 1.7s var(--mascot-wave-delay, 0s) ease-in-out
+    var(--mascot-wave-count, 1);
+}
+@keyframes mascot-wave {
+  0%,
+  100% {
+    transform: none;
+  }
+  18%,
+  52% {
+    transform: rotate(-16deg);
+  }
+  35%,
+  70% {
+    transform: rotate(10deg);
+  }
+}
+
+.mascot-play .mascot-cap {
+  animation: mascot-cap 1.5s cubic-bezier(0.3, 0.1, 0.3, 1);
+}
+@keyframes mascot-cap {
+  0%,
+  62%,
+  100% {
+    transform: none;
+  }
+  10% {
+    transform: scaleY(0.86);
+  }
+  32% {
+    transform: translateY(-19px) rotate(-9deg);
+  }
+  52% {
+    transform: translateY(0) scaleY(0.9);
+  }
+}
+
+.mascot-play .mascot-tassel {
+  animation: mascot-tassel 1.9s ease-in-out;
+}
+@keyframes mascot-tassel {
+  0%,
+  100% {
+    transform: none;
+  }
+  25% {
+    transform: rotate(34deg);
+  }
+  48% {
+    transform: rotate(-26deg);
+  }
+  66% {
+    transform: rotate(15deg);
+  }
+  84% {
+    transform: rotate(-7deg);
+  }
+}
+
+.mascot-play .mascot-seal {
+  animation: mascot-seal 1.3s ease-in-out;
+}
+@keyframes mascot-seal {
+  0%,
+  100% {
+    transform: none;
+  }
+  35% {
+    transform: scale(1.28) rotate(20deg);
+  }
+  65% {
+    transform: scale(0.95);
+  }
+}
+
+.mascot-play .mascot-spark {
+  animation: mascot-spark 1.3s 0.18s ease-in-out;
+}
+@keyframes mascot-spark {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.2) rotate(-40deg);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.1) rotate(10deg);
+  }
+}
+
+.mascot-play .mascot-tie {
+  animation: mascot-tie 1.5s ease-in-out;
+}
+@keyframes mascot-tie {
+  0%,
+  100% {
+    transform: none;
+  }
+  18% {
+    transform: scaleY(0.84);
+  }
+  36% {
+    transform: rotate(-13deg);
+  }
+  54% {
+    transform: rotate(9deg);
+  }
+  72% {
+    transform: rotate(-4deg);
+  }
+}
+
+.mascot-play .mascot-briefcase {
+  animation: mascot-briefcase 1.3s 0.25s ease-in-out;
+}
+@keyframes mascot-briefcase {
+  0%,
+  100% {
+    transform: none;
+  }
+  14% {
+    transform: scaleY(0.9);
+  }
+  38% {
+    transform: translateY(-13px) rotate(-6deg);
+  }
+  60% {
+    transform: scaleY(0.93);
+  }
+  76% {
+    transform: translateY(-4px);
+  }
+}
+
+.mascot-play .mascot-screen {
+  animation: mascot-screen 1.9s cubic-bezier(0.6, 0, 0.2, 1);
+}
+@keyframes mascot-screen {
+  0% {
+    transform: none;
+  }
+  32%,
+  58% {
+    transform: translateY(-62px);
+  }
+  92%,
+  100% {
+    transform: translateY(-124px);
+  }
+}
+
+.mascot-play .mascot-code-slash {
+  animation: mascot-code-slash 1.9s steps(1);
+}
+@keyframes mascot-code-slash {
+  0%,
+  25%,
+  50%,
+  75% {
+    opacity: 1;
+  }
+  12%,
+  37%,
+  62% {
+    opacity: 0;
+  }
+}
+
+.mascot-play .mascot-bubble {
+  animation: mascot-bubble 0.7s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+@keyframes mascot-bubble {
+  0% {
+    transform: none;
+  }
+  25% {
+    transform: scale(0.45);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+.mascot-play .mascot-quote-1 {
+  animation: mascot-quote-1 1.5s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+@keyframes mascot-quote-1 {
+  0% {
+    transform: none;
+  }
+  12%,
+  38% {
+    transform: scale(0);
+  }
+  58%,
+  100% {
+    transform: none;
+  }
+}
+
+.mascot-play .mascot-quote-2 {
+  animation: mascot-quote-2 1.5s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+@keyframes mascot-quote-2 {
+  0% {
+    transform: none;
+  }
+  12%,
+  58% {
+    transform: scale(0);
+  }
+  78%,
+  100% {
+    transform: none;
+  }
+}
+
+.mascot-play .mascot-flap-closed {
+  animation: mascot-flap-closed 1.9s ease-in-out;
+}
+@keyframes mascot-flap-closed {
+  0%,
+  100% {
+    transform: none;
+  }
+  14%,
+  86% {
+    transform: scaleY(0);
+  }
+}
+
+.mascot-play .mascot-flap-open {
+  animation: mascot-flap-open 1.9s ease-in-out;
+}
+@keyframes mascot-flap-open {
+  0%,
+  14%,
+  86%,
+  100% {
+    transform: scaleY(0);
+  }
+  28%,
+  72% {
+    transform: scaleY(-0.8);
+  }
+}
+
+.mascot-play .mascot-letter {
+  animation: mascot-letter 1.9s ease-in-out;
+}
+@keyframes mascot-letter {
+  0%,
+  24%,
+  76%,
+  100% {
+    transform: none;
+  }
+  42%,
+  60% {
+    transform: translateY(-17px);
+  }
+}
+
+.mascot-play .mascot-code-left {
+  animation: mascot-code 1.9s ease-in-out;
+}
+.mascot-play .mascot-code-right {
+  animation: mascot-code 1.9s ease-in-out reverse;
+}
+@keyframes mascot-code {
+  0%,
+  100% {
+    transform: none;
+  }
+  30%,
+  70% {
+    transform: scale(1.06);
+  }
+}
+
+/* Nodding to the music */
+.mascot-play .mascot-pose-skills .mascot-body,
+.mascot-play.mascot-pose-skills .mascot-body {
+  animation: mascot-nod 1.9s ease-in-out;
+}
+@keyframes mascot-nod {
+  0%,
+  25%,
+  50%,
+  75%,
+  100% {
+    transform: none;
+  }
+  12%,
+  62% {
+    transform: translateY(2.5px) rotate(-3.5deg);
+  }
+  37%,
+  87% {
+    transform: translateY(2.5px) rotate(3.5deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascot * {
+    animation: none !important;
+  }
+}
