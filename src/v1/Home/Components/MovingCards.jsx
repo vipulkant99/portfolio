@@ -34,7 +34,8 @@ export const MovingCards = ({
                 alt={item.name}
                 className="h-10 w-10 transition-transform duration-300 motion-safe:group-hover/tile:scale-110"
               />
-              <h3 className="font-space-grotesk text-2xl tracking-wide">
+              {/* The tile is white in both themes, so its text is always dark */}
+              <h3 className="font-space-grotesk text-2xl tracking-wide text-[#151a23]">
                 {item.name}
               </h3>
             </div>
