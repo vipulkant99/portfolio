@@ -61,7 +61,7 @@ export const FrontendStacks = [
     src: "/techstack/git.svg",
   },
   {
-    name: "Github",
+    name: "GitHub",
     src: "/techstack/github.svg",
   },
 ];
@@ -362,13 +362,13 @@ export const testimonialData = [
 
 export const socials = [
   {
-    title: "Linkedin",
+    title: "LinkedIn",
     description: "in/vipul-99",
     href: "https://www.linkedin.com/in/vipul-99/",
-    icon: <img src="/socials/linkedin.svg" alt="Linkedin" className="h-12 w-12 object-contain" />,
+    icon: <img src="/socials/linkedin.svg" alt="LinkedIn" className="h-12 w-12 object-contain" />,
   },
   {
-    title: "Github",
+    title: "GitHub",
     description: "vipulkant99",
     href: "https://github.com/vipulkant99",
     icon: <FaGithub className="h-12 w-12" />,

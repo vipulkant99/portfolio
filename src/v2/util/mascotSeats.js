@@ -11,8 +11,10 @@ import { SECTION_IDS } from "./pages";
 // Finds a free seat for every mascot on its own edge of the closed stack:
 // away from the other mascots, the layer names, the hero and the buttons.
 
-// The waves keep moving, so every seat is tried at six moments
-const MOMENTS = [0, 7, 14, 21, 28, 35];
+// The waves keep moving, so every seat is tried at twelve moments. The two waves
+// of an edge are not equally fast, and steps of 11 seconds cover best how they
+// can meet.
+const MOMENTS = Array.from({ length: 12 }, (_, i) => i * 11);
 
 // Where each mascot would like to sit, counted from the name of its layer
 const WISHES = [-215, -400, -225, -420, -235, 190, 350, 200];
@@ -260,7 +262,9 @@ export function* findSeats({ root, shape, labels, labelWidths }) {
   const sizes = tall
     ? [0.66, 0.6, 0.55, 0.5, 0.45, 0.4, 0.35]
     : [0.68, 0.62, 0.56, 0.5, 0.44, ...(slim ? [0.39, 0.35, 0.31] : [])];
-  const allowed = tall || slim ? 0.3 : 4;
+  // They may come a little closer than wished, all moments added up. That is
+  // still not a touch, and keeps them big enough.
+  const allowed = tall || slim ? 20 : 40;
   let best = null;
 
   for (const size of sizes) {

@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from "react";
 
 // The lines between the parts of the skill map, with dots that travel along
 // them. They are drawn in real pixels, so the dots stay round at any size.
+// The dots start in the past: one that waits for its turn would show in the
+// top left corner.
 function SkillWires() {
   const ref = useRef(null);
   const [{ width, height }, setSize] = useState({ width: 0, height: 0 });
@@ -35,7 +37,7 @@ function SkillWires() {
               <circle r="4.5" fill="var(--ink)">
                 <animateMotion
                   dur={i ? "2.2s" : "1.5s"}
-                  begin={`${i * 0.35}s`}
+                  begin={`${i * -0.35}s`}
                   repeatCount="indefinite"
                   path={path}
                 />

@@ -1,3 +1,4 @@
+import { createFlatLayers } from "./flatLayers";
 import { drawLabels, hasLabelFont, loadLabelFont } from "./labelSheet";
 import {
   closedPlace,
@@ -20,7 +21,7 @@ import { LAYER_SHADER } from "./layerShader";
 import { createMascotMoves } from "./mascotMoves";
 import { findSeats } from "./mascotSeats";
 import { clamp, lerp, pace } from "./math";
-import { projectIndex, SECTION_IDS, sectionIndex } from "./pages";
+import { projectIndex, SECTION_IDS, sectionIndex, SECTIONS } from "./pages";
 import { brightness, getTheme, mixColors, sheetColors, toRgb } from "./theme";
 import { createShaderCanvas } from "./webgl";
 
@@ -29,6 +30,8 @@ const FONT_WAIT = 600;
 const SEARCH_TIME = 5; // milliseconds in every frame
 const LONGEST_STEP = 0.035; // after a slow frame things move on, not jump
 const STILL_TIME = 8; // the moment the waves stop at, when motion is off
+const REST_AFTER = 30000; // milliseconds without any touch, key or mouse
+const SLOW_DOWN = 2.5; // seconds until the waves stand still
 
 const list = (value) => SHEETS.map(() => value);
 const sectionOfSheet = (sheet) => SECTION_IDS.indexOf(SHEETS[sheet]);
@@ -62,6 +65,7 @@ export function createLayers({ root, isDark, onOpen }) {
     target.addEventListener(type, handler, { signal: stop.signal });
 
   const shader = createShaderCanvas(canvas, LAYER_SHADER);
+  let flat = shader ? null : createFlatLayers(canvas);
 
   let shape = updateShape(root);
   let theme = getTheme(isDark);
@@ -102,7 +106,7 @@ export function createLayers({ root, isDark, onOpen }) {
   let lightAlong = 0;
   let shade = 1;
 
-  let now = 0;
+  let now = calm ? STILL_TIME : performance.now() / 1000;
   let startedAt = 0;
   const mouse = { x: 0, y: 0, slowX: 0, slowY: 0, seen: false };
   const light = [300, -60];
@@ -283,7 +287,7 @@ export function createLayers({ root, isDark, onOpen }) {
     ? null
     : createMascotMoves({
         seats: mascots,
-        isResting: () => !isOpen && opened <= 0.01,
+        isResting: () => frame && !isOpen && opened <= 0.01,
       });
   const mascotOn = mascots.map(() => 0);
   let seats = null;
@@ -543,8 +547,53 @@ export function createLayers({ root, isDark, onOpen }) {
     words.style.opacity = clamp(1.25 - farthest / 70);
   }
 
+  // The whole edge of a sheet, as points on the screen
+  function edgePoints(sheet) {
+    const { width, height, scale } = getFrame(shape);
+    const reach = Math.hypot(width, height) / 2 / scale + 60;
+    const points = [];
+    for (let u = -reach; u <= reach; u += 24) {
+      const { x, y } = pointOnEdge(sheet, u, 1);
+      points.push([x * scale + width / 2, y * scale + height / 2]);
+    }
+    return points;
+  }
+
+  function paintFlat() {
+    const { width, height, scale } = getFrame(shape);
+
+    flat.draw({
+      page: colors[0],
+      sheets: SHEETS.map((_, i) => {
+        const sheet = {
+          color: colors[i + 1],
+          edge: edgePoints(i),
+          visible: visible[i],
+        };
+        if (isProjectSheet(i)) return sheet;
+
+        const { x, y, slope } = pointOnEdge(i, labelAt[i], 4);
+        sheet.name = {
+          text: SECTIONS[sectionOfSheet(i)].label,
+          x: x * scale + width / 2,
+          y: y * scale + height / 2,
+          angle: tilt + Math.atan(slope),
+          size: labelSize * scale,
+          top: lerp(7, 1.6, opened) * scale,
+          color: labelLight[i] ? "#fbfbfb" : "#13171a",
+          opacity: labelOn[i],
+        };
+        return sheet;
+      }),
+    });
+  }
+
   function paint(seconds) {
-    if (!shader) return;
+    if (shader?.hasFailed()) flat ??= createFlatLayers(canvas);
+    if (flat) {
+      paintFlat();
+      return;
+    }
     if (!shader.isReady()) {
       shader.fill(colors[0]);
       return;
@@ -579,6 +628,40 @@ export function createLayers({ root, isDark, onOpen }) {
     shader.draw(seconds);
   }
 
+  // When nobody uses the page, the waves slow down and everything stands still,
+  // which saves battery. Any touch, key or mouse movement wakes it up.
+  let lastUse = performance.now();
+  let flow = 1; // how fast the waves move, 0 to 1
+
+  function setResting(isResting) {
+    root.classList.toggle("is-resting", isResting);
+    root.querySelectorAll(".skill-map svg").forEach((wires) => {
+      if (isResting) wires.pauseAnimations();
+      else wires.unpauseAnimations();
+    });
+  }
+
+  function wake() {
+    lastUse = performance.now();
+    if (frame) return;
+    setResting(false);
+    lastFrame = lastUse;
+    frame = requestAnimationFrame(tick);
+  }
+
+  for (const type of [
+    "pointermove",
+    "pointerdown",
+    "touchmove",
+    "wheel",
+    "keydown",
+    "focusin",
+    "pageshow",
+  ]) {
+    listen(window, type, wake);
+  }
+  listen(document, "visibilitychange", wake);
+
   let lastFrame = performance.now();
   let frame = requestAnimationFrame(tick);
 
@@ -586,8 +669,11 @@ export function createLayers({ root, isDark, onOpen }) {
     const passed = Math.max(0, time - lastFrame) / 1000;
     const seconds = Math.min(LONGEST_STEP, passed);
     lastFrame = time;
-    now = calm ? STILL_TIME : time / 1000;
-    if (!startedAt && (!shader || shader.isReady())) startedAt = now;
+
+    const isIdle = time - lastUse > REST_AFTER;
+    flow = clamp(flow + (isIdle ? -passed : passed) / SLOW_DOWN);
+    if (!calm) now += Math.min(0.1, passed) * flow;
+    if (!startedAt && (flat || shader.isReady())) startedAt = now;
 
     const follow = pace(0.002, seconds);
     mouse.slowX = lerp(mouse.slowX, mouse.x, follow);
@@ -600,7 +686,13 @@ export function createLayers({ root, isDark, onOpen }) {
     moveMascots(seconds);
     showWords();
     paint(Math.min(0.1, passed));
-    frame = requestAnimationFrame(tick);
+
+    if (isIdle && flow === 0 && !search) {
+      frame = 0;
+      setResting(true);
+    } else {
+      frame = requestAnimationFrame(tick);
+    }
   }
 
   // Window and fonts ------------------------------------------------------
@@ -617,6 +709,8 @@ export function createLayers({ root, isDark, onOpen }) {
     resizedAt = performance.now();
     shape = updateShape(root);
     shader?.resize();
+    flat?.resize();
+    wake();
     if (isOpen) target = updatePlaces();
     findName();
   }
@@ -645,6 +739,7 @@ export function createLayers({ root, isDark, onOpen }) {
 
   return {
     show(page) {
+      wake();
       show(page);
       // The name is back in its place a moment after closing
       clearTimeout(nameTimer);
@@ -652,6 +747,7 @@ export function createLayers({ root, isDark, onOpen }) {
     },
 
     setDark(dark) {
+      wake();
       isDark = dark;
       theme = getTheme(dark);
       targetColors = makeColors();
@@ -660,6 +756,7 @@ export function createLayers({ root, isDark, onOpen }) {
 
     // id: the section to lift, or nothing
     hover(id) {
+      wake();
       hovered = id ? SHEETS.indexOf(id) : -1;
     },
 
@@ -670,6 +767,8 @@ export function createLayers({ root, isDark, onOpen }) {
       clearTimeout(fontTimer);
       moves?.destroy();
       shader?.destroy();
+      flat?.destroy();
+      root.classList.remove("is-resting");
     },
   };
 }

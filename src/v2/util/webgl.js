@@ -41,8 +41,12 @@ export function createShaderCanvas(canvas, fragmentShader) {
   // too early would freeze the page.
   const background = gl.getExtension("KHR_parallel_shader_compile");
   let ready = false;
+  let failed = false;
+  const onLost = () => (failed = true);
+  canvas.addEventListener("webglcontextlost", onLost);
 
   function isReady() {
+    if (failed) return false;
     if (ready) return true;
     if (
       background &&
@@ -52,6 +56,7 @@ export function createShaderCanvas(canvas, fragmentShader) {
     }
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
       console.error(gl.getProgramInfoLog(program));
+      failed = true;
       return false;
     }
     gl.useProgram(program);
@@ -109,6 +114,7 @@ export function createShaderCanvas(canvas, fragmentShader) {
   return {
     resize,
     isReady,
+    hasFailed: () => failed,
 
     fill([red, green, blue]) {
       gl.clearColor(red, green, blue, 1);
@@ -151,6 +157,7 @@ export function createShaderCanvas(canvas, fragmentShader) {
     },
 
     destroy() {
+      canvas.removeEventListener("webglcontextlost", onLost);
       if (texture) gl.deleteTexture(texture);
       gl.deleteProgram(program);
     },

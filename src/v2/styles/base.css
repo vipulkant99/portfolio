@@ -101,6 +101,10 @@
     touch-action: none;
   }
 
+  .layers.is-flat {
+    pointer-events: none;
+  }
+
   h1,
   h2,
   h3 {

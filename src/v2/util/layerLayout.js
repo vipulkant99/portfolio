@@ -27,6 +27,12 @@ export const OPEN_TILT = -0.022;
 const PLAIN_HEIGHT = 148;
 const CAP_HEIGHT = 172;
 
+// Space that always stays free below the last name of the closed stack
+const BOTTOM_ROOM = 16;
+
+// The highest a wave gets, when both waves of wave() meet
+const highestWave = (floor) => 52 - floor * 2.5 + 17;
+
 // Two waves per edge. layerShader.js draws the same ones.
 export function wave(floor, u, time, tightness) {
   const k = (0.0036 + 0.0003 * floor) * tightness;
@@ -48,6 +54,9 @@ export function getFrame(shape) {
 
   return { width, height, scale, strip };
 }
+
+// Where the names start on upright windows
+const labelMargin = (width) => (width < 600 ? 24 : 48);
 
 // Measures the window, and marks the page with its shape for the styles.
 // tall: upright windows, such as phones and tablets. slim: phones.
@@ -101,14 +110,29 @@ export function updateShape(root) {
     Math.max(13, ((bottom - top) / 7) * 0.56),
   );
 
+  const labelSize = letters / (16 * scale);
+  const waveHeight = 0.3;
+
+  // The last name starts at the left, where the stack is lowest. It stays clear
+  // of the bottom when the wave is down too.
+  const left = (labelMargin(width) - width / 2) / scale;
+  const lowest =
+    ((height / 2 - BOTTOM_ROOM) / scale) * lean -
+    left * Math.sin(tilt) -
+    waveHeight * highestWave(7) -
+    9 -
+    32 * labelSize;
+  const firstSheet = (top - height / 2) / scale / lean;
+  const lastSheet = Math.min((bottom - height / 2) / scale / lean, lowest);
+
   return {
     ...shape,
     tilt,
-    firstSheet: (top - height / 2) / scale / lean,
-    sheetGap: Math.max(36, (bottom - top) / 7 / scale / lean),
-    waveHeight: 0.3,
+    firstSheet,
+    sheetGap: Math.max(30, (lastSheet - firstSheet) / 7),
+    waveHeight,
     waveTightness: 2.3,
-    labelSize: letters / (16 * scale),
+    labelSize,
   };
 }
 
@@ -220,7 +244,7 @@ export function placeLabels(labels, time, shape) {
   const sin = Math.sin(shape.tilt);
 
   if (shape.tall) {
-    const margin = width < 600 ? 24 : 48;
+    const margin = labelMargin(width);
     SHEETS.forEach((_, i) => {
       if (isProjectSheet(i)) return;
       let u = labels[i];
@@ -237,7 +261,7 @@ export function placeLabels(labels, time, shape) {
   }
 
   const top = 70 + 46 * scale;
-  const bottom = height - 20 - 62 * scale;
+  const bottom = height - BOTTOM_ROOM - 88 * scale;
   const gap = Math.min(84 * scale, (bottom - top) / 7);
   const first = (top + bottom) / 2 - gap * 3.5;
 

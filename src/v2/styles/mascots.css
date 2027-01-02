@@ -36,8 +36,15 @@
     pointer-events: none;
   }
 
-  .mascot-seat.is-still * {
+  .mascot-seat.is-still *,
+  &.is-resting .mascot-seat *,
+  &.is-resting .hero-hint svg {
     animation-play-state: paused !important;
+  }
+
+  /* Nobody rests with half closed eyes */
+  &.is-resting .mascot-blink {
+    animation: none;
   }
 
   .mascot-seat:hover .mascot-jump {
