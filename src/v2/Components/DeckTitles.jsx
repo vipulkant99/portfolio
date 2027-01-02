@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { jobTitles } from "../../util/constants";
 import { useDarkMode } from "../../v1/Home/hook/useDarkMode";
 import { getTheme, needsDarkText, toRgb } from "../util/theme";
@@ -12,6 +12,7 @@ const LAYERS = [3, 1, 4];
 
 // Three cards on a small stack. The first one keeps moving to the back.
 function DeckTitles({ paused }) {
+  const ref = useRef(null);
   const [turn, setTurn] = useState(0);
   const { isDark } = useDarkMode();
   const { layers } = getTheme(isDark);
@@ -21,14 +22,21 @@ function DeckTitles({ paused }) {
     if (paused || calm.matches) return;
 
     const timer = setInterval(() => {
-      if (!document.hidden) setTurn((current) => current + 1);
+      // createLayers lets the page rest when nobody uses it
+      if (document.hidden || ref.current.closest(".is-resting")) return;
+      setTurn((current) => current + 1);
     }, TURN_TIME);
 
     return () => clearInterval(timer);
   }, [paused]);
 
   return (
-    <div className="hero-titles" role="img" aria-label={TITLES.join(", ")}>
+    <div
+      ref={ref}
+      className="hero-titles"
+      role="img"
+      aria-label={TITLES.join(", ")}
+    >
       <div className="deck">
         {TITLES.map((title, i) => {
           const place = (i - (turn % 3) + 3) % 3;
