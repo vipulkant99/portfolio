@@ -8,6 +8,7 @@ import LayerMascots from "./Components/LayerMascots";
 import Sheet from "./Components/Sheet";
 import TopBar from "./Components/TopBar";
 import { useLayers } from "./hook/useLayers";
+import { useLogos } from "./hook/useLogos";
 import { useVersionTwoPage } from "./hook/useVersionTwoPage";
 import { getTheme } from "./util/theme";
 import "./v2.css";
@@ -22,6 +23,7 @@ function HomeV2() {
   const { isDark } = useDarkMode();
 
   useVersionTwoPage();
+  useLogos();
   const { view, openPage, hoverLayer } = useLayers({
     rootRef,
     sheetRef,
