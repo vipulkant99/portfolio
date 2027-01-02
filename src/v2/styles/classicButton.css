@@ -1,0 +1,91 @@
+/* The button back to version 1: paper cards that fan out on hover */
+.v2 {
+  .classic-button {
+    position: fixed;
+    z-index: 6;
+    right: 28px;
+    bottom: 28px;
+    width: 108px;
+    height: 56px;
+    padding: 0;
+    border-radius: 13px;
+    cursor: pointer;
+    transition: opacity 0.4s;
+  }
+
+  .classic-button i,
+  .classic-button b {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow:
+      0 8px 16px -8px rgba(0, 0, 0, 0.73),
+      inset 0 1px 0 rgba(255, 255, 255, 0.27);
+    transform-origin: 50% 130%;
+    transition: transform 0.45s cubic-bezier(0.2, 1.5, 0.4, 1);
+  }
+
+  .classic-button i:nth-child(1) {
+    background: #1f6b5a;
+    transform: translateY(-23px) scale(0.86);
+  }
+
+  .classic-button i:nth-child(2) {
+    background: #c9452c;
+    transform: translateY(-11.5px) scale(0.93);
+  }
+
+  .classic-button b {
+    display: grid;
+    place-items: center;
+    background: #f4ecdc;
+    color: #1b211f;
+    font:
+      600 23px var(--font-heading),
+      system-ui;
+    letter-spacing: -0.03em;
+  }
+
+  /* It is only on the first screen, so it never covers the words */
+  &.is-open .classic-button {
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      opacity 0.3s,
+      visibility 0s 0.3s;
+  }
+
+  @media (hover: hover) {
+    .classic-button:hover i:nth-child(1) {
+      transform: translateY(-10px) rotate(-22deg);
+    }
+
+    .classic-button:hover i:nth-child(2) {
+      transform: translateY(-8px) rotate(-10deg);
+    }
+
+    .classic-button:hover b {
+      transform: rotate(3deg);
+    }
+  }
+
+  @media (max-width: 900px) {
+    .classic-button {
+      right: 18px;
+      bottom: 20px;
+      width: 86px;
+      height: 46px;
+    }
+
+    .classic-button b {
+      font-size: 18px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .classic-button i,
+    .classic-button b {
+      transition: none;
+    }
+  }
+}

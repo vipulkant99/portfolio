@@ -2,13 +2,14 @@ import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Meteors } from "./Components/MeteorBackground";
 import { GlitchLoader } from "../Home/Components/GlitchLoader";
+import { getSavedVersion } from "../../util/version";
 
 function LoadingPage() {
   const navigate = useNavigate();
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      navigate("/home", { replace: true });
+      navigate(getSavedVersion(), { replace: true });
     }, 3000);
 
     return () => clearTimeout(timer);

@@ -1,5 +1,10 @@
 import { MovingCards } from "../Components/MovingCards";
-import { BackendStacks, FrontendStacks } from "../../../util/constants";
+import {
+  aboutDetails,
+  aboutIntro,
+  BackendStacks,
+  FrontendStacks,
+} from "../../../util/constants";
 import { SectionHeading } from "../Components/SectionHeading";
 import { ScrollAnimation } from "../../ScrollAnimation";
 
@@ -13,14 +18,7 @@ function AboutSection() {
           <SectionHeading title="About" />
         </div>
         <p className="mt-8 px-4 text-center font-inter text-ink sm:px-12 md:px-20">
-          Full-stack developer with 3+ years of experience building mobile and
-          web applications, from the first screen to the backend behind it. I
-          currently work at HouzeGuru, an early-stage consumer tech startup,
-          where I build Flutter apps and Node.js services for A Wise Home, an
-          AI-powered home management platform for Indian families. I work mainly
-          with Flutter, Node.js and PostgreSQL, and I'm increasingly focused on
-          backend engineering and applied GenAI, including LLM-based systems and
-          RAG pipelines.
+          {aboutIntro} {aboutDetails}
         </p>
         <div
           id="skills"

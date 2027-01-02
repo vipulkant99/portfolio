@@ -1,4 +1,6 @@
+import { use, useId } from "react";
 import { COLORS } from "./colors";
+import { FoldContext } from "./foldContext";
 
 // Small pieces every mascot is made of. In all drawings 0,0 is the middle of
 // the edge the mascot sits on: the body goes up (minus), the legs hang down.
@@ -25,10 +27,25 @@ function Line({ d, color, width }) {
 
 // A shape with a darker right half, like folded paper
 function Folded({ d, fill }) {
+  const shading = use(FoldContext);
+
   return (
     <>
       <path d={d} fill={fill} />
-      <path d={d} fill="url(#mascot-fold)" />
+      <path d={d} fill={shading} />
+    </>
+  );
+}
+
+// Hides whatever leaves the given shape. Each one needs an id of its own: Safari
+// shows everything when the shape belongs to another mascot that is hidden.
+function Inside({ shape, children }) {
+  const id = `mascot-${useId().replace(/\W/g, "")}`;
+
+  return (
+    <>
+      <clipPath id={id}>{shape}</clipPath>
+      <g clipPath={`url(#${id})`}>{children}</g>
     </>
   );
 }
@@ -131,4 +148,4 @@ function Hands({ color, y, size, waving }) {
   );
 }
 
-export { Arms, Both, Eye, Eyes, Folded, Hands, Legs, Line, Moving };
+export { Arms, Both, Eye, Eyes, Folded, Hands, Inside, Legs, Line, Moving };

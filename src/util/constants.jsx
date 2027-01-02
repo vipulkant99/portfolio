@@ -1,6 +1,19 @@
 import { FaGithub } from "react-icons/fa6";
 import { IoNewspaperOutline } from "react-icons/io5";
 
+export const jobTitles = [
+  "Mobile Developer",
+  "Software Developer",
+  "Full-Stack Developer | GenAI",
+];
+
+// The first sentence of About, and the rest of it
+export const aboutIntro =
+  "Full-stack developer with 3+ years of experience building mobile and web applications, from the first screen to the backend behind it.";
+
+export const aboutDetails =
+  "I currently work at HouzeGuru, an early-stage consumer tech startup, where I build Flutter apps and Node.js services for A Wise Home, an AI-powered home management platform for Indian families. I work mainly with Flutter, Node.js and PostgreSQL, and I'm increasingly focused on backend engineering and applied GenAI, including LLM-based systems and RAG pipelines.";
+
 // Languages, frontend and version control
 export const FrontendStacks = [
   {

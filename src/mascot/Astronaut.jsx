@@ -1,4 +1,6 @@
+import { use } from "react";
 import { COLORS } from "./colors";
+import { FoldContext } from "./foldContext";
 import { Arms, Both, Folded, Hands, Legs, Line } from "./parts";
 import { PoseProps, Tie } from "./props";
 
@@ -19,10 +21,12 @@ function ChestPanel() {
 }
 
 function Helmet() {
+  const shading = use(FoldContext);
+
   return (
     <>
       <ellipse cy="-78" rx="40" ry="38" fill={SUIT} />
-      <ellipse cy="-78" rx="40" ry="38" fill="url(#mascot-fold)" />
+      <ellipse cy="-78" rx="40" ry="38" fill={shading} />
       <Both>
         {(side) => (
           <rect

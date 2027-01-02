@@ -1,0 +1,64 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=DM+Sans:wght@400..700&display=swap");
+@import "./styles/base.css";
+@import "./styles/hero.css";
+@import "./styles/topbar.css";
+@import "./styles/classicButton.css";
+@import "./styles/mascots.css";
+@import "./styles/sheet.css";
+@import "./styles/sections.css";
+@import "./styles/responsive.css";
+
+/* Everything here stays inside .v2, so version 1 keeps its own look.
+   The layer colours are in util/theme.js. */
+.v2 {
+  --font-heading: "Bricolage Grotesque";
+  --font-body: "DM Sans";
+
+  --ink: #1b211f; /* main text */
+  --muted: rgba(27, 33, 31, 0.78); /* quieter text */
+  --accent: #cf4a30; /* icons and the chosen mascot */
+  --on-accent: #ffffff;
+  --glass-a: rgba(255, 255, 255, 0.66); /* the glass of the top bar */
+  --glass-b: rgba(255, 255, 255, 0.36);
+  --popover: rgba(255, 255, 255, 0.78);
+  --rim: #ffffff; /* light on the edge of the glass */
+  --line: rgba(40, 30, 20, 0.14);
+
+  font:
+    500 16px/1.55 var(--font-body),
+    system-ui;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  transition: color 0.8s;
+}
+
+.v2.is-dark {
+  --ink: #f4f5f3;
+  --muted: rgba(244, 245, 243, 0.78);
+  --accent: #f0b94a;
+  --on-accent: #241a06;
+  --glass-a: rgba(255, 255, 255, 0.13);
+  --glass-b: rgba(255, 255, 255, 0.05);
+  --popover: rgba(24, 30, 36, 0.72);
+  --rim: rgba(255, 255, 255, 0.6);
+  --line: rgba(255, 255, 255, 0.14);
+}
+
+/* The page behind version 2, set by useVersionTwoPage. The browser bars take
+   their colour from --c-page too. */
+html.v2-page {
+  --c-page: #f4ecdc;
+  color-scheme: light;
+}
+
+html.v2-page.dark {
+  --c-page: #0c0f13;
+  color-scheme: dark;
+}
+
+html.v2-page,
+html.v2-page body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}

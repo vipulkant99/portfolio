@@ -11,9 +11,12 @@ import { HiArrowNarrowUp } from "react-icons/hi";
 import FooterSection from "./sections/FooterSection";
 import SocialGridSection from "./sections/SocialGridSection";
 import VersionTwoButton from "./Components/VersionTwoButton";
+import { saveVersion, VERSION_ONE } from "../../util/version";
 import { useDarkMode } from "./hook/useDarkMode";
 
 function Home() {
+  useEffect(() => saveVersion(VERSION_ONE), []);
+
   const [activeSection, setActiveSection] = useState("");
   const [currentProject, setCurrentProject] = useState(null);
   const { isDark } = useDarkMode();
@@ -102,14 +105,13 @@ function Home() {
             <SocialGridSection />
           </section>
 
-          {/* It gets its onClick when version 2 is ready */}
           <VersionTwoButton raised={isTop} />
 
           {isTop && (
             <button
               type="button"
               aria-label="Back to top"
-              className="glow-hover group fixed right-6 bottom-6 z-40 flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-line bg-btn p-1 text-btn-ink sm:h-16 sm:w-16"
+              className="group fixed right-6 bottom-6 z-40 flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border glow-hover border-line bg-btn p-1 text-btn-ink sm:h-16 sm:w-16"
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             >
               <HiArrowNarrowUp
