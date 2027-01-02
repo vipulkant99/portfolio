@@ -1,0 +1,180 @@
+.v2 {
+  .brand,
+  .resume-link {
+    z-index: 6;
+    top: 18px;
+    height: 46px;
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    font-size: 14.5px;
+  }
+
+  .brand {
+    left: 40px;
+    padding: 0 18px 0 7px;
+    font-size: 16px;
+  }
+
+  .brand img {
+    width: 33px;
+    height: 33px;
+    border-radius: 10px;
+  }
+
+  .resume-link {
+    padding: 0 17px 0 14px;
+  }
+
+  .resume-link svg {
+    width: 19px;
+    height: 19px;
+    color: var(--accent);
+  }
+
+  .theme-button {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    transition: transform 0.25s;
+  }
+
+  .theme-button svg {
+    grid-area: 1/1;
+    width: 20px;
+    height: 20px;
+    transition:
+      transform 0.5s cubic-bezier(0.2, 1.2, 0.3, 1),
+      opacity 0.3s;
+  }
+
+  .theme-button .moon,
+  &.is-dark .theme-button .sun {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.4);
+  }
+
+  &.is-dark .theme-button .moon {
+    opacity: 1;
+    transform: none;
+  }
+
+  .theme-button:hover {
+    transform: translateY(-2px);
+  }
+
+  .mascot-menu {
+    position: relative;
+  }
+
+  .mascot-button {
+    padding: 0;
+    flex: none;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    transition: transform 0.25s;
+  }
+
+  .mascot-button:hover {
+    transform: translateY(-2px);
+  }
+
+  .mascot-button svg {
+    display: block;
+    width: 38px;
+    height: 38px;
+  }
+
+  .mascot-button svg,
+  .mascot-list svg {
+    overflow: hidden;
+    border-radius: 50%;
+    background: linear-gradient(160deg, #f6e3b8, #e9ad3b);
+  }
+
+  .mascot-menu svg * {
+    animation: none !important;
+  }
+
+  .mascot-list {
+    position: absolute !important;
+    right: 0 !important;
+    left: auto !important;
+    top: 56px !important;
+    display: flex;
+    gap: 4px;
+    padding: 8px;
+    border-radius: 24px;
+    background: var(--popover);
+    -webkit-backdrop-filter: blur(22px) saturate(1.5);
+    backdrop-filter: blur(22px) saturate(1.5);
+  }
+
+  .mascot-list button {
+    width: 108px;
+    padding: 10px 6px 9px;
+    border-radius: 17px;
+    display: grid;
+    justify-items: center;
+    gap: 7px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: background 0.2s;
+  }
+
+  .mascot-list svg {
+    width: 58px;
+    height: 58px;
+    transition: transform 0.3s cubic-bezier(0.2, 1.6, 0.4, 1);
+  }
+
+  .mascot-list button:hover svg {
+    transform: translateY(-3px) scale(1.06);
+  }
+
+  .mascot-list button:hover {
+    background: var(--line);
+  }
+
+  .mascot-list .is-on,
+  .mascot-list .is-on:hover {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .topbar {
+    position: fixed;
+    right: 24px;
+    top: 18px;
+    display: flex;
+    gap: 10px;
+    z-index: 7;
+  }
+
+  .topbar > .glass,
+  .topbar > div > .glass {
+    position: relative;
+    inset: auto;
+  }
+
+  @media (hover: hover) {
+    .topbar .glass,
+    .brand {
+      transition:
+        transform 0.25s,
+        box-shadow 0.25s;
+    }
+
+    .topbar .resume-link:hover,
+    .brand:hover {
+      transform: translateY(-2px);
+    }
+  }
+}

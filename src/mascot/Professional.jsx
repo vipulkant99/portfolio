@@ -6,6 +6,7 @@ import {
   Eyes,
   Folded,
   Hands,
+  Inside,
   Legs,
   Line,
   Moving,
@@ -38,7 +39,7 @@ function Blazer({ pose }) {
       <polygon points="-13,-52 13,-52 0,-16" fill="#fff" />
 
       {/* The tie stays inside the shirt opening, also while it swings */}
-      <g clipPath="url(#mascot-shirt)">
+      <Inside shape={<polygon points="-13,-54 13,-54 0,-16" />}>
         {pose === "experience" ? (
           <Moving name="tie" y={-43}>
             <LongTie />
@@ -46,7 +47,7 @@ function Blazer({ pose }) {
         ) : (
           <LongTie />
         )}
-      </g>
+      </Inside>
 
       <Line d="M0 -16C1.5 -9 1.5 -4 1 2.5" color="#85929d" width={1.5} />
       <polygon

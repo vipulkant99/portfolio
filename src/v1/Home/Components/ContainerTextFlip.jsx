@@ -1,8 +1,9 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { motion } from "motion/react";
+import { jobTitles } from "../../../util/constants";
 
 export function ContainerTextFlip({
-  words = ["Mobile Developer", "Software Developer", "Full-Stack Developer | GenAI"],
+  words = jobTitles,
   interval = 3000,
   animationDuration = 700,
 }) {

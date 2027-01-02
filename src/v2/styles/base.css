@@ -1,0 +1,177 @@
+.v2 {
+  b {
+    font-weight: 700;
+  }
+
+  button,
+  a {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    text-decoration: none;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  .glass {
+    position: fixed;
+    background: linear-gradient(
+      135deg,
+      var(--glass-a),
+      var(--glass-b) 48%,
+      var(--glass-a)
+    );
+    -webkit-backdrop-filter: blur(13px) saturate(1.5);
+    backdrop-filter: blur(13px) saturate(1.5);
+    border-radius: 24px;
+    box-shadow:
+      0 24px 50px -22px rgba(0, 0, 0, 0.36),
+      0 3px 10px -4px rgba(0, 0, 0, 0.16),
+      inset 0 0 22px rgba(255, 255, 255, 0.26),
+      inset 0 -14px 26px -20px rgba(255, 255, 255, 0.7);
+  }
+
+  &.is-dark .glass {
+    box-shadow:
+      0 24px 50px -22px rgba(0, 0, 0, 0.75),
+      0 3px 10px -4px rgba(0, 0, 0, 0.45),
+      inset 0 0 22px rgba(255, 255, 255, 0.045),
+      inset 0 -14px 26px -20px rgba(255, 255, 255, 0.2);
+  }
+
+  .glass:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.25px;
+    background: linear-gradient(
+      140deg,
+      var(--rim),
+      transparent 30%,
+      transparent 65%,
+      var(--rim)
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  small {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .logo-tile {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: #fff;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 5px 12px -7px #0006;
+    flex: none;
+  }
+
+  .logo-tile img {
+    max-width: 28px;
+    max-height: 28px;
+  }
+
+  .layers {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: default;
+    touch-action: none;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading), system-ui;
+    font-weight: 500;
+    letter-spacing: -0.032em;
+    text-wrap: balance;
+  }
+
+  .glass-card {
+    position: relative;
+    border-radius: 24px;
+    background: linear-gradient(
+      150deg,
+      var(--card-a),
+      var(--card-b) 55%,
+      var(--card-a)
+    );
+    box-shadow:
+      0 26px 44px -30px rgba(0, 0, 0, 0.55),
+      0 2px 8px -4px rgba(0, 0, 0, 0.18),
+      inset 0 0 26px var(--card-glow);
+  }
+
+  .glass-card:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.25px;
+    background: linear-gradient(
+      140deg,
+      var(--rim),
+      transparent 34%,
+      transparent 62%,
+      var(--rim)
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .glass-card:after,
+  .sheet blockquote:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow:
+      inset 0 0 0 1.6px var(--rim),
+      0 30px 38px -26px rgba(0, 0, 0, 0.6);
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .glass-card > *,
+  .sheet blockquote > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .safari-strip {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 12px;
+  }
+}

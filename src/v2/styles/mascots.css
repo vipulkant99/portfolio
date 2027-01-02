@@ -1,0 +1,66 @@
+.v2 {
+  .mascots {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .mascot-seat {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 0;
+    visibility: hidden; /* until createLayers has found its seat */
+    will-change: transform, opacity;
+  }
+
+  .mascot-seat svg {
+    position: absolute;
+    left: -90px;
+    top: -130px;
+    width: 180px;
+    height: 180px;
+    overflow: visible;
+    filter: drop-shadow(0 0 1.2px rgba(255, 250, 238, 0.95))
+      drop-shadow(0 4px 4px rgba(10, 8, 5, 0.38));
+  }
+
+  .mascot-seat svg > g {
+    pointer-events: auto;
+    cursor: pointer;
+  }
+
+  &.is-open .mascot-seat svg > g {
+    pointer-events: none;
+  }
+
+  .mascot-seat.is-still * {
+    animation-play-state: paused !important;
+  }
+
+  .mascot-seat:hover .mascot-jump {
+    transform: translateY(-6px);
+  }
+
+  .mascot-jump {
+    transition:
+      transform 0.35s cubic-bezier(0.2, 1.7, 0.4, 1),
+      opacity 0.2s;
+  }
+
+  .mascot-jump.is-falling {
+    transform: translateY(34px) rotate(16deg) scale(0.7) !important;
+    opacity: 0;
+    transition:
+      transform 0.22s ease-in,
+      opacity 0.22s;
+  }
+
+  .mascot-jump.is-above {
+    transform: translateY(-38px) scale(0.6);
+    opacity: 0;
+    transition: none;
+  }
+}

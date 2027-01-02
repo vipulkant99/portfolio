@@ -1,5 +1,5 @@
 import { COLORS } from "./colors";
-import { Both, Line, Moving } from "./parts";
+import { Both, Inside, Line, Moving } from "./parts";
 
 // What a mascot wears or has floating beside it on each layer
 
@@ -149,7 +149,7 @@ function PhoneSign() {
   return (
     <>
       <rect x="-22" y="-37" width="44" height="74" rx="9" fill={COLORS.ink} />
-      <g clipPath="url(#mascot-screen)">
+      <Inside shape={<rect x="-17.5" y="-31" width="35" height="62" rx="5" />}>
         <Moving name="screen">
           <HomeScreen y={0} />
           <PhoneScreen y={62}>
@@ -174,7 +174,7 @@ function PhoneSign() {
           </PhoneScreen>
           <HomeScreen y={124} />
         </Moving>
-      </g>
+      </Inside>
       <Line d="M-5 -34H5" color="#5b6a78" width={2} />
     </>
   );
